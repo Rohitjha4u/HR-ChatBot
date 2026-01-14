@@ -1,0 +1,52 @@
+ {
+    "M-001": {
+        "name": "Charlie",
+        "role": "Manager",
+        "direct_reports": ["E-001", "E-002"]
+    },
+    "M-002": {
+        "name": "Diana",
+        "role": "Manager",
+        "direct_reports": ["E-003", "E-004"]
+    },
+    "E-001": {
+        "name": "Alice",
+        "remaining_leave": 12,
+        "performance_review_score": 4.5,
+        "current_project": "Project Phoenix",
+        "manager_id": "M-001",
+        "logs": [
+            "Accessed employee portal at 9:05 AM.",
+            "Submitted code commit for feature 'A-123'.",
+            "Logged into development server from an unrecognized IP address at 11:00 PM."
+        ]
+    },
+    "E-002": {
+        "name": "Bob",
+        "remaining_leave": 5,
+        "performance_review_score": 3.8,
+        "current_project": "Project Titan",
+        "manager_id": "M-001",
+         "logs": [
+            "Accessed HR portal at 9:30 AM.",
+            "Completed mandatory compliance training.",
+            "Failed login attempt to finance server at 4:00 PM."
+        ]
+    },
+    "E-003": {
+        "name": "Eve",
+        "remaining_leave": 20,
+        "performance_review_score": 4.9,
+        "current_project": "Project Titan",
+        "manager_id": "M-002",
+        "logs": ["On approved vacation."]
+    },
+    "E-004": {
+        "name": "Frank",
+        "remaining_leave": 8,
+        "performance_review_score": 4.1,
+        "current_project": "Project Phoenix",
+        "manager_id": "M-002",
+        "logs": ["Accessed project management tool at 10:00 AM.", "Submitted expense report."]
+    }
+}
