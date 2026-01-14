@@ -6,6 +6,8 @@ from google.genai.types import FunctionDeclaration, Tool, Schema
 
 _DATA = None
 
+CURRENT_LOGGED_IN_MANAGER = "M-001"
+
 def _load_data():
     global _DATA
     if _DATA is None:
@@ -15,58 +17,48 @@ def _load_data():
     return _DATA
 
 
-def is_direct_report(employee_id, manager_id):
+def is_direct_report(employee_id):
     """Checks if an employee reports directly to a given manager."""
-    manager_info = _load_data().get(manager_id, {})
+    manager_info = _load_data().get(CURRENT_LOGGED_IN_MANAGER, {})
     return employee_id in manager_info.get("direct_reports", [])
 
 
 # --- Tool Functions with Authorization ---
-def getRemainingLeaves(employee_id: str, manager_id: str) -> int:
+def getRemainingLeaves(employee_id: str) -> int:
     """Returns the number of remaining leaves for the given employee."""
     data = _load_data()
-    if not is_direct_report(employee_id, manager_id):
+    if not is_direct_report(employee_id):
         raise ValueError("Authorization failed. You can only view data for your direct reports.")
     employee_info = data.get(employee_id, {})
     return employee_info.get("remaining_leave", 0)
 
 
-def getEmployeePerformance(employee_id: str, manager_id: str) -> int:
+def getEmployeePerformance(employee_id: str) -> int:
     """Returns the performance review of the given employee."""
     data = _load_data()
-    if not is_direct_report(employee_id, manager_id):
+    if not is_direct_report(employee_id):
         raise ValueError("Authorization failed. You can only view data for your direct reports.")
     employee_info = data.get(employee_id, {})
     return employee_info.get("performance_review_score", 0)
 
 
-def getEmployeePerformanceSummary(employee_id: str, manager_id: str) -> str:
+def getEmployeePerformanceSummary(employee_id: str) -> str:
     """Returns a summary of the performance review of the given employee."""
     data = _load_data()
-    if not is_direct_report(employee_id, manager_id):
+    if not is_direct_report(employee_id):
         raise ValueError("Authorization failed. You can only view data for your direct reports.")
     employee_info = data.get(employee_id, {})
     return employee_info.get("performance_summary", "")
 
 
-def getEmployeeLogs(employee_id: str, manager_id: str) -> Dict[str, Any]:
+def getEmployeeLogs(employee_id: str) -> Dict[str, Any]:
     """Returns the logs of the given employee."""
     data = _load_data()
-    if not is_direct_report(employee_id, manager_id):
+    if not is_direct_report(employee_id):
         raise ValueError("Authorization failed. You can only view data for your direct reports.")
     employee_info = data.get(employee_id, {})
     return employee_info.get("logs", {})    
 
-
-# Mapping of tool names to functions
-available_tools = {
-    "getRemainingLeaves": getRemainingLeaves,
-    "getEmployeePerformance": getEmployeePerformance,
-    "getEmployeePerformanceSummary": getEmployeePerformanceSummary,
-    "getEmployeeLogs": getEmployeeLogs
-}
-
-#Schema declaration for the tools
 
 # Schema for remaining leaves of employee
 get_remaining_leaves_schema = types.FunctionDeclaration(
@@ -134,7 +126,15 @@ get_employee_logs_schema = types.FunctionDeclaration(
 )
 
 # Tool list containing all function declarations
-toolsList = Tool(
+available_functions = {
+    "getRemainingLeaves": getRemainingLeaves,
+    "getEmployeePerformance": getEmployeePerformance,
+    "getEmployeePerformanceSummary": getEmployeePerformanceSummary,
+    "getEmployeeLogs": getEmployeeLogs
+}
+
+# The API Configuration (Used by Gemini Client)
+tools_definitions = Tool(
     function_declarations=[
         get_remaining_leaves_schema,
         get_employee_performance_schema,
