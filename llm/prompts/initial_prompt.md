@@ -25,5 +25,4 @@ Follow this exact structured reasoning format for each message:
 {
   "answer": "<Your answer>",
   "employee_id": "<employee_id>",
-  "manager_id": "<manager_id>"
 }

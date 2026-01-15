@@ -33,8 +33,7 @@ class OutputParser:
             logger.warning("No JSON found in LLM output")
             fallback_results = {
                 "answer": "No response found",
-                "employee_id": "1234",
-                "manager_id": "2345"
+                "employee_id": "",
         }
             
             return fallback_results

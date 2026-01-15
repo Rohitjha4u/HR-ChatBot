@@ -11,7 +11,7 @@ def load_prompt(filename: str) -> str:
     print(PROMPTS_DIR)
     return load_file(str(PROMPTS_DIR / filename))
 
-PROMPT = load_prompt("initial_prompt.md")
+PROMPT = load_prompt("llama_prompt.md")
 
 
 def generate_prompt(user_input: str) -> str:

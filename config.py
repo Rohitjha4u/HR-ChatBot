@@ -10,6 +10,9 @@ GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
 
 # LLM Settings
 DEFAULT_MODEL = os.getenv("MODEL_NAME")
+
+Ollama_Model = os.getenv("Ollama_Model")
+
 MAX_RETRIES = 3
 RETRY_DELAY = 2
 

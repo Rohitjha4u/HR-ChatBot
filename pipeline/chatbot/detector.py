@@ -1,9 +1,10 @@
 from typing import List,Dict,Any
-from llm.client import LLMClient
+from llm.gemini_client import LLMClient
 from utils import get_logger
 from .executor import LLMExecutor
 from .parser import OutputParser
 from .builder import build_prompt
+from llm.ollama_client import OllamaClient
 
 #Logger
 logger = get_logger(__name__)
@@ -13,11 +14,11 @@ class ChatDetector:
     A class to detect scams in messages.
     """
 
-    def __init__(self,strategy: str = "initial_prompt"):
+    def __init__(self,strategy: str = "llama_prompt"):
         """
-        Initializes the initial_prompt with necessary configurations.
+        Initializes the llama_prompt with necessary configurations.
         """
-        logger.info("initial_prompt initialized.")
+        logger.info("llama_prompt initialized.")
         self.executor = LLMExecutor()
         self.parser = OutputParser()
         self.strategy = strategy

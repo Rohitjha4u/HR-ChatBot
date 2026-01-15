@@ -4,7 +4,7 @@ This file contains main prompt development functionality.
 
 from llm.prompt import generate_prompt
 
-def build_prompt(message: str, strategy: str = "initial_prompt") -> str:
+def build_prompt(message: str, strategy: str = "llama_prompt") -> str:
     """
     Build a prompt for the given user message based on selected strategy.
 
@@ -14,7 +14,7 @@ def build_prompt(message: str, strategy: str = "initial_prompt") -> str:
     Returns:
         A formatted prompt ready for LLM consumption
     """
-    if strategy == "initial_prompt":
+    if strategy == "llama_prompt":
         return generate_prompt(message)
     else:
         raise NotImplementedError(f"Strategy '{strategy}' is not supported.")

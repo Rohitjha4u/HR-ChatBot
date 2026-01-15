@@ -1,6 +1,7 @@
 from typing import Optional
-from llm.client import LLMClient
+from llm.gemini_client import LLMClient
 from utils import get_logger
+from llm.ollama_client import OllamaClient
 
 # Logger
 logger = get_logger(__name__)
@@ -14,7 +15,9 @@ class LLMExecutor:
         """
         Initializes the LLMExecutor with an LLM client.
         """
-        self.llm:LLMClient = LLMClient(model_name) if model_name else LLMClient()
+        # self.llm:LLMClient = LLMClient(model_name) if model_name else LLMClient()
+        self.llm:OllamaClient = OllamaClient(model_name) if model_name else OllamaClient()
+
         logger.info("LLMExecutor initialized with model: %s", self.llm.model)
 
 

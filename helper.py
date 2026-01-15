@@ -59,73 +59,171 @@ def getEmployeeLogs(employee_id: str) -> Dict[str, Any]:
     employee_info = data.get(employee_id, {})
     return employee_info.get("logs", {})    
 
+#Google Gemini Implementation
 
 # Schema for remaining leaves of employee
-get_remaining_leaves_schema = types.FunctionDeclaration(
-    name="getRemainingLeaves",
-    description="Gets the remaining leave days for a given employee ID. Can only be used for direct reports.",
-    parameters=types.Schema(
-        type=types.Type.OBJECT,
-        properties={
-            "employee_id": types.Schema(
-                type=types.Type.STRING,
-                description="The unique ID of the employee (e.g., 'E-001')."
-            )
-        },
-        required=["employee_id"]
-    )
-)
+# get_remaining_leaves_schema = types.FunctionDeclaration(
+#     name="getRemainingLeaves",
+#     description="Gets the remaining leave days for a given employee ID. Can only be used for direct reports.",
+#     parameters=types.Schema(
+#         type=types.Type.OBJECT,
+#         properties={
+#             "employee_id": types.Schema(
+#                 type=types.Type.STRING,
+#                 description="The unique ID of the employee (e.g., 'E-001')."
+#             )
+#         },
+#         required=["employee_id"]
+#     )
+# )
 
 # Schema for getEmployeePerformance
-get_employee_performance_schema = types.FunctionDeclaration(
-    name="getEmployeePerformance",
-    description="Gets the performance review score for a given employee ID. Can only be used for direct reports.",
-    parameters=types.Schema(
-        type=types.Type.OBJECT,
-        properties={
-            "employee_id": types.Schema(
-                type=types.Type.STRING,
-                description="The unique ID of the employee (e.g., 'E-001')."
-            )
+# get_employee_performance_schema = types.FunctionDeclaration(
+#     name="getEmployeePerformance",
+#     description="Gets the performance review score for a given employee ID. Can only be used for direct reports.",
+#     parameters=types.Schema(
+#         type=types.Type.OBJECT,
+#         properties={
+#             "employee_id": types.Schema(
+#                 type=types.Type.STRING,
+#                 description="The unique ID of the employee (e.g., 'E-001')."
+#             )
+#         },
+#         required=["employee_id"]
+#     )
+# )
+
+# # Schema for getEmployeePerformanceSummary
+# get_employee_performance_summary_schema = types.FunctionDeclaration(
+#     name="getEmployeePerformanceSummary",
+#     description="Gets the performance review summary for a given employee ID. Can only be used for direct reports.",
+#     parameters=types.Schema(
+#         type=types.Type.OBJECT,
+#         properties={
+#             "employee_id": types.Schema(
+#                 type=types.Type.STRING,
+#                 description="The unique ID of the employee (e.g., 'E-001')."
+#             )
+#         },
+#         required=["employee_id"]
+#     )
+# )
+
+
+# # Schema for getEmployeeLogs
+# get_employee_logs_schema = types.FunctionDeclaration(
+#     name="getEmployeeLogs",
+#     description="Gets the logs for a given employee ID. Can only be used for direct reports.",
+#     parameters=types.Schema(
+#         type=types.Type.OBJECT,
+#         properties={
+#             "employee_id": types.Schema(
+#                 type=types.Type.STRING,
+#                 description="The unique ID of the employee (e.g., 'E-001')."
+#             )
+#         },
+#         required=["employee_id"]
+#     )
+# )
+
+# # Tool list containing all function declarations
+# available_functions = {
+#     "getRemainingLeaves": getRemainingLeaves,
+#     "getEmployeePerformance": getEmployeePerformance,
+#     "getEmployeePerformanceSummary": getEmployeePerformanceSummary,
+#     "getEmployeeLogs": getEmployeeLogs
+# }
+
+# # The API Configuration (Used by Gemini Client)
+# tools_definitions = Tool(
+#     function_declarations=[
+#         get_remaining_leaves_schema,
+#         get_employee_performance_schema,
+#         get_employee_performance_summary_schema,
+#         get_employee_logs_schema
+#     ]
+# )
+
+# # Example usage:
+# # print(getRemainingLeaves(employee_id="E-001", manager_id="M-001"))
+
+
+# --- OLLAMA TOOL DEFINITIONS (JSON SCHEMA) ---
+get_remaining_leaves_schema = {
+    "type": "function",
+    "function": {
+        "name": "getRemainingLeaves",
+        "description": "Gets the remaining leave days for a given employee ID. Can only be used for direct reports.",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "employee_id": {
+                    "type": "string",
+                    "description": "The unique ID of the employee (e.g., 'E-001')."
+                }
+            },
+            "required": ["employee_id"],
         },
-        required=["employee_id"]
-    )
-)
+    },
+}
 
-# Schema for getEmployeePerformanceSummary
-get_employee_performance_summary_schema = types.FunctionDeclaration(
-    name="getEmployeePerformanceSummary",
-    description="Gets the performance review summary for a given employee ID. Can only be used for direct reports.",
-    parameters=types.Schema(
-        type=types.Type.OBJECT,
-        properties={
-            "employee_id": types.Schema(
-                type=types.Type.STRING,
-                description="The unique ID of the employee (e.g., 'E-001')."
-            )
+get_employee_performance_schema = {
+    "type": "function",
+    "function": {
+        "name": "getEmployeePerformance",
+        "description": "Gets the performance review score for a given employee ID.",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "employee_id": {
+                    "type": "string",
+                    "description": "The unique ID of the employee (e.g., 'E-001')."
+                }
+            },
+            "required": ["employee_id"],
         },
-        required=["employee_id"]
-    )
-)
+    },
+}
 
-
-# Schema for getEmployeeLogs
-get_employee_logs_schema = types.FunctionDeclaration(
-    name="getEmployeeLogs",
-    description="Gets the logs for a given employee ID. Can only be used for direct reports.",
-    parameters=types.Schema(
-        type=types.Type.OBJECT,
-        properties={
-            "employee_id": types.Schema(
-                type=types.Type.STRING,
-                description="The unique ID of the employee (e.g., 'E-001')."
-            )
+get_employee_performance_summary_schema = {
+    "type": "function",
+    "function": {
+        "name": "getEmployeePerformanceSummary",
+        "description": "Gets the textual performance summary for a given employee ID.",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "employee_id": {
+                    "type": "string",
+                    "description": "The unique ID of the employee (e.g., 'E-001')."
+                }
+            },
+            "required": ["employee_id"],
         },
-        required=["employee_id"]
-    )
-)
+    },
+}
 
-# Tool list containing all function declarations
+get_employee_logs_schema = {
+    "type": "function",
+    "function": {
+        "name": "getEmployeeLogs",
+        "description": "Gets the system logs for a given employee ID.",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "employee_id": {
+                    "type": "string",
+                    "description": "The unique ID of the employee (e.g., 'E-001')."
+                }
+            },
+            "required": ["employee_id"],
+        },
+    },
+}
+
+# --- EXPORTS ---
+
+# 1. Map of string names to actual Python functions (for execution)
 available_functions = {
     "getRemainingLeaves": getRemainingLeaves,
     "getEmployeePerformance": getEmployeePerformance,
@@ -133,15 +231,10 @@ available_functions = {
     "getEmployeeLogs": getEmployeeLogs
 }
 
-# The API Configuration (Used by Gemini Client)
-tools_definitions = Tool(
-    function_declarations=[
-        get_remaining_leaves_schema,
-        get_employee_performance_schema,
-        get_employee_performance_summary_schema,
-        get_employee_logs_schema
-    ]
-)
-
-# Example usage:
-# print(getRemainingLeaves(employee_id="E-001", manager_id="M-001"))
+# 2. List of tool definitions (for sending to Ollama)
+tools_definitions = [
+    get_remaining_leaves_schema,
+    get_employee_performance_schema,
+    get_employee_performance_summary_schema,
+    get_employee_logs_schema
+]

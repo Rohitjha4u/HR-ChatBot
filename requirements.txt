@@ -4,3 +4,4 @@ pydantic
 python-dotenv==1.1.1
 streamlit==1.47.1
 tqdm==4.67.1
+ollama
