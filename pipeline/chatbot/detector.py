@@ -4,7 +4,6 @@ from utils import get_logger
 from .executor import LLMExecutor
 from .parser import OutputParser
 from .builder import build_prompt
-from llm.ollama_client import OllamaClient
 
 #Logger
 logger = get_logger(__name__)

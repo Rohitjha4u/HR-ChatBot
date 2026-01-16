@@ -1,8 +1,10 @@
 import json
+# from json import tool
 import os
 from typing import Optional, Dict, Any
-from google.genai import types
-from google.genai.types import FunctionDeclaration, Tool, Schema
+# from google.genai import types
+# from google.genai.types import FunctionDeclaration, Tool, Schema
+from langchain_core.tools import tool
 
 _DATA = None
 
@@ -24,6 +26,8 @@ def is_direct_report(employee_id):
 
 
 # --- Tool Functions with Authorization ---
+# This @tool decorator automatically creates the schema for the LLM in langchain.
+@tool
 def getRemainingLeaves(employee_id: str) -> int:
     """Returns the number of remaining leaves for the given employee."""
     data = _load_data()
@@ -32,7 +36,7 @@ def getRemainingLeaves(employee_id: str) -> int:
     employee_info = data.get(employee_id, {})
     return employee_info.get("remaining_leave", 0)
 
-
+@tool
 def getEmployeePerformance(employee_id: str) -> int:
     """Returns the performance review of the given employee."""
     data = _load_data()
@@ -41,7 +45,7 @@ def getEmployeePerformance(employee_id: str) -> int:
     employee_info = data.get(employee_id, {})
     return employee_info.get("performance_review_score", 0)
 
-
+@tool
 def getEmployeePerformanceSummary(employee_id: str) -> str:
     """Returns a summary of the performance review of the given employee."""
     data = _load_data()
@@ -50,7 +54,7 @@ def getEmployeePerformanceSummary(employee_id: str) -> str:
     employee_info = data.get(employee_id, {})
     return employee_info.get("performance_summary", "")
 
-
+@tool
 def getEmployeeLogs(employee_id: str) -> Dict[str, Any]:
     """Returns the logs of the given employee."""
     data = _load_data()
@@ -148,6 +152,8 @@ def getEmployeeLogs(employee_id: str) -> Dict[str, Any]:
 # # print(getRemainingLeaves(employee_id="E-001", manager_id="M-001"))
 
 
+#Ollama direct Implementation
+
 # --- OLLAMA TOOL DEFINITIONS (JSON SCHEMA) ---
 get_remaining_leaves_schema = {
     "type": "function",
@@ -223,7 +229,7 @@ get_employee_logs_schema = {
 
 # --- EXPORTS ---
 
-# 1. Map of string names to actual Python functions (for execution)
+# Map of string names to actual Python functions (for execution)
 available_functions = {
     "getRemainingLeaves": getRemainingLeaves,
     "getEmployeePerformance": getEmployeePerformance,
@@ -231,10 +237,14 @@ available_functions = {
     "getEmployeeLogs": getEmployeeLogs
 }
 
-# 2. List of tool definitions (for sending to Ollama)
+# List of tool definitions (for sending to Ollama)
 tools_definitions = [
     get_remaining_leaves_schema,
     get_employee_performance_schema,
     get_employee_performance_summary_schema,
     get_employee_logs_schema
 ]
+
+
+# LangChain just needs the list of functions other details are handled by the @tool decorator
+langchain_tools = [getRemainingLeaves, getEmployeePerformance, getEmployeeLogs]
